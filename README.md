@@ -32,3 +32,5 @@ A machine learning project built in Python that classifies handwritten digits (`
 - NumPy & Pandas
 - Scikit-learn
 - Matplotlib
+
+https://drive.google.com/drive/folders/17y_eUWcyR2LfK0ILBbxNu3ElgAGX599Y?usp=sharing
