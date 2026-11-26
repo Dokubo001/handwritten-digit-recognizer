@@ -10,6 +10,8 @@ A machine learning project built in Python that classifies handwritten digits (`
 ## Dataset
 - **`train.csv`:** 42,000 labeled images (`label` column `0–9` + `pixel0` through `pixel783`). Split 90/10 using stratified sampling into 37,800 training samples and 4,200 validation samples.
 - **`test.csv`:** 28,000 unlabeled images (`pixel0` through `pixel783`) used to generate final predictions.
+- https://drive.google.com/drive/folders/17y_eUWcyR2LfK0ILBbxNu3ElgAGX599Y?usp=sharing
+
 
 ## Model Architecture
 1. **Input:** `28x28x1` normalized grayscale image (`0.0` to `1.0`)
@@ -33,4 +35,3 @@ A machine learning project built in Python that classifies handwritten digits (`
 - Scikit-learn
 - Matplotlib
 
-https://drive.google.com/drive/folders/17y_eUWcyR2LfK0ILBbxNu3ElgAGX599Y?usp=sharing
