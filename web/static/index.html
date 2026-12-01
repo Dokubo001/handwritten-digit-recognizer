@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0d18">
+  <title>Digit Lab — Handwritten Digit Recognition</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Digit Lab home"><span class="brand-symbol">⌁</span> DIGIT<span>LAB</span><span class="brand-dot">.</span></a>
+      <nav aria-label="Sections"><a href="#demo">Live demo</a><a href="#method">How it works</a><a href="#results">Results</a></nav>
+      <span class="top-tag"><i></i> MODEL ONLINE</span>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="eyebrow"><span class="eyebrow-line"></span> INTERACTIVE MACHINE LEARNING PROJECT <span class="edition">/ 01</span></div>
+        <h1>Draw a digit.<br><em>Watch it think.</em></h1>
+        <p class="hero-copy">A convolutional neural network trained to recognize handwritten numbers. Put it to the test, explore its predictions, and see the science behind the result.</p>
+        <a class="hero-link" href="#demo">Try the live demo <span>↘</span></a>
+        <div class="hero-stats"><div><strong>99.02<span>%</span></strong><small>VALIDATION ACCURACY</small></div><div><strong>42,000</strong><small>LABELED IMAGES</small></div><div><strong>0–9</strong><small>DIGIT CLASSES</small></div></div>
+      </section>
+
+      <section class="demo-section" id="demo">
+        <div class="section-heading"><div><span class="section-index">01 / THE EXPERIMENT</span><h2>Your handwriting.<br><span>Our prediction.</span></h2></div><p>Draw one digit inside the canvas with your mouse or finger. Hit predict to see what the model sees.</p></div>
+        <div class="workspace">
+          <div class="draw-panel">
+            <div class="panel-top"><span>INPUT CANVAS</span><span class="status"><i></i> READY FOR INPUT</span></div>
+            <div class="canvas-wrap"><canvas id="drawing" width="280" height="280" aria-label="Draw a digit from zero to nine here"></canvas><span class="canvas-hint" id="canvas-hint">DRAW HERE</span></div>
+            <div class="canvas-actions"><button id="clear" class="button-quiet" type="button">↺ &nbsp; Clear canvas</button><button id="predict" class="button-primary" type="button">Predict digit <span>↗</span></button></div>
+            <div class="message" id="message" role="status" aria-live="polite">Tip: Draw one large digit near the center for the best result.</div>
+          </div>
+          <div class="result-panel">
+            <div class="panel-top"><span>MODEL OUTPUT</span><span class="result-label">CNN / 10 CLASSES</span></div>
+            <div class="result-main"><span class="result-kicker">THE MODEL PREDICTS</span><div class="result-value" id="result-value">—</div><p id="result-text">Your result will appear here.</p></div>
+            <div class="probabilities"><div class="probabilities-title"><span>PROBABILITY DISTRIBUTION</span><span>0—9</span></div><div id="bars" class="bars"></div></div>
+          </div>
+        </div>
+        <p class="demo-footnote">Live predictions use the saved Keras model. Unusual strokes can be misclassified; confidence is the model’s score, not a guarantee.</p>
+      </section>
+
+      <section class="method-section" id="method">
+        <div class="section-heading"><div><span class="section-index">02 / UNDER THE HOOD</span><h2>From pixels<br><span>to prediction.</span></h2></div><p>What looks like a simple guess is a pipeline of image processing and learned visual patterns.</p></div>
+        <div class="steps"><article><span class="step-no">01</span><div class="step-icon">▦</div><h3>Prepare the image</h3><p>The drawing is cropped, centered, resized to 28 × 28 pixels, and normalized to values between 0 and 1.</p></article><article><span class="step-no">02</span><div class="step-icon">◈</div><h3>Find the patterns</h3><p>Two convolution and pooling blocks learn edges, curves, and shapes. A dense layer combines these patterns.</p></article><article><span class="step-no">03</span><div class="step-icon">◎</div><h3>Choose a digit</h3><p>The softmax layer returns ten scores, one per digit. The highest score becomes the prediction.</p></article></div>
+      </section>
+
+      <section class="results-section" id="results"><div class="section-heading"><div><span class="section-index">03 / THE EVIDENCE</span><h2>Measured on<br><span>unseen labels.</span></h2></div><p>Accuracy comes from a held-out validation set of 4,200 labeled examples, not from the unlabeled test images or this live demo.</p></div><div class="evidence-grid"><div class="metric-card"><span>VALIDATION ACCURACY</span><strong>99.02<em>%</em></strong><div class="metric-line"></div><p>Recorded after 8 training epochs on the stratified validation split.</p></div><div class="matrix-card"><div class="matrix-title"><span>CONFUSION MATRIX</span><span>ACTUAL × PREDICTED</span></div><img src="/confusion_matrix.png" alt="Confusion matrix for predictions across digits zero through nine" loading="lazy"><p>Most predictions fall on the diagonal; off-diagonal cells reveal mistakes.</p></div></div></section>
+    </main>
+    <footer><span class="brand">⌁ DIGIT<span>LAB</span><span class="brand-dot">.</span></span><span>HANDWRITTEN DIGIT RECOGNITION · CNN PROJECT</span><a href="#top">BACK TO TOP ↑</a></footer>
+  </div>
+  <script src="/script.js" defer></script>
+</body>
+</html>

@@ -8,6 +8,21 @@ The recorded notebook run reached **99.02% accuracy on a held-out validation spl
 
 ## Run locally
 
+### Interactive demo
+
+The `web/` app lets visitors draw one digit and see the saved CNN's prediction and ten class scores. From the repository root:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r web-requirements.txt
+uvicorn web.app:app --host 127.0.0.1 --port 8000
+```
+
+Open **http://127.0.0.1:8000**. On Windows, activate the environment with `.venv\Scripts\activate`. The server needs `digit_cnn.keras` and `confusion_matrix.png` in the repository root. The first prediction can take longer while TensorFlow loads the model. A browser needs to reach the Python server; opening `index.html` directly will not run inference. The model works best with a single large, light digit on the dark canvas; hand-drawn input can differ from the training data.
+
+### Retrain in the notebook
+
 1. Install Python 3.10 or later and download `train.csv` and `test.csv` from [the dataset page](https://www.kaggle.com/competitions/digit-recognizer/data). Kaggle may require an account. Put both files beside the notebook. These large input datasets are not included in the repository.
 2. Create an environment and install dependencies:
 
